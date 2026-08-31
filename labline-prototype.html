@@ -1,0 +1,1007 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+#lablink * { box-sizing: border-box; }
+#lablink {
+  --ink: #1B2430;
+  --ink-soft: #4B5763;
+  --paper: #EDF1F0;
+  --card: #FFFFFF;
+  --teal: #0F5D5A;
+  --teal-soft: #E3EEEC;
+  --amber: #C97A2B;
+  --amber-soft: #FBF0E2;
+  --rose: #B23B4E;
+  --rose-soft: #FBE9EB;
+  --line: #D3DBD8;
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 32px 20px 60px;
+  min-height: 100%;
+  line-height: 1.45;
+}
+#lablink .wrap { max-width: 980px; margin: 0 auto; }
+
+/* ---- Header: requisition-slip styling ---- */
+#lablink .slip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+#lablink .slip::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: repeating-linear-gradient(90deg, var(--teal) 0 14px, transparent 14px 20px);
+  opacity: .55;
+}
+#lablink .slip-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+}
+#lablink .brand { display: flex; align-items: baseline; gap: 10px; }
+#lablink .brand h1 {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; margin: 0; letter-spacing: -0.01em;
+}
+#lablink .brand span.tag {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft);
+  border-left: 1px solid var(--line); padding-left: 10px; text-transform: uppercase; letter-spacing: .06em;
+}
+#lablink .slip-meta {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); text-align: right;
+  line-height: 1.7;
+}
+#lablink .slip-meta b { color: var(--ink); }
+#lablink .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+#lablink button {
+  font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  border-radius: 3px; padding: 10px 16px; border: 1px solid transparent; transition: all .15s ease;
+}
+#lablink button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+#lablink .btn-primary { background: var(--ink); color: #fff; }
+#lablink .btn-primary:hover { background: var(--teal); }
+#lablink .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+#lablink .btn-ghost:hover { border-color: var(--ink); }
+#lablink .btn-danger { background: transparent; color: var(--rose); border-color: var(--rose-soft); font-size: 12px; padding: 6px 10px; }
+#lablink .btn-danger:hover { background: var(--rose-soft); }
+
+/* ---- Panels: form / detail ---- */
+#lablink .panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 22px 26px; margin-bottom: 22px;
+}
+#lablink .panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin: 0 0 14px; }
+#lablink .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+#lablink label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); margin-bottom: 6px; }
+#lablink input, #lablink select {
+  width: 100%; font-family: 'Inter', sans-serif; font-size: 14px; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink);
+}
+#lablink input:focus-visible, #lablink select:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+#lablink .form-footer { margin-top: 16px; display: flex; gap: 10px; }
+#lablink .export-sub { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.5; }
+#lablink .export-picklinks { margin-bottom: 10px; font-size: 12px; }
+#lablink .link-btn { background: none; border: none; padding: 0; color: var(--teal); font-weight: 600; font-size: 12px; cursor: pointer; }
+#lablink .export-picklinks span { color: var(--line); margin: 0 6px; }
+#lablink .export-cat-title { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 14px 0 6px; }
+#lablink .export-row { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-size: 13.5px; }
+#lablink .export-row input { width: auto; accent-color: var(--teal); }
+#lablink .export-status { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+#lablink .copy-note { font-size: 12px; color: var(--ink-soft); margin-top: 12px; line-height: 1.5; }
+#lablink .copy-dump { margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; background: #F7F9F8; }
+#lablink .test-note { font-size: 11.5px; color: var(--amber); margin-top: 6px; line-height: 1.4; }
+#lablink .category-block { margin-bottom: 6px; }
+#lablink .category-title {
+  font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink);
+  margin: 24px 2px 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+
+/* ---- Dashboard grid ---- */
+#lablink .section-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--ink-soft); margin: 26px 2px 10px;
+}
+#lablink .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+
+#lablink .card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 16px 16px 14px;
+  cursor: pointer; transition: box-shadow .15s ease, transform .15s ease; position: relative;
+}
+#lablink .card:hover { box-shadow: 0 3px 14px rgba(15,93,90,0.12); transform: translateY(-1px); }
+#lablink .card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+#lablink .card::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 1px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px);
+}
+#lablink .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+#lablink .card-test { font-weight: 600; font-size: 13.5px; }
+#lablink .flag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+#lablink .flag.ok { background: var(--teal-soft); color: var(--teal); }
+#lablink .flag.high { background: var(--amber-soft); color: var(--amber); }
+#lablink .flag.low { background: var(--rose-soft); color: var(--rose); }
+#lablink .flag.mismatch { background: #F0E6D8; color: #8A5A1E; }
+#lablink .mismatch-dot { color: var(--amber); font-size: 16px; line-height: 0; }
+#lablink .card-value { font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 600; margin-top: 10px; }
+#lablink .card-value small { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+#lablink .card-spark { margin-top: 10px; height: 34px; }
+#lablink .card-meta { margin-top: 10px; font-size: 11px; color: var(--ink-soft); display: flex; justify-content: space-between; }
+
+/* ---- Detail view ---- */
+#lablink .detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+#lablink .back-link { font-size: 12.5px; color: var(--teal); cursor: pointer; font-weight: 600; background: none; border: none; padding: 0; }
+#lablink .detail-range { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+#lablink .detail-warning {
+  background: var(--amber-soft); color: #8A5A1E; font-size: 12.5px; padding: 10px 12px;
+  border-radius: 3px; margin-bottom: 14px; line-height: 1.4;
+}
+#lablink .range-setup {
+  background: #F7F9F8; border: 1px dashed var(--line); border-radius: 4px; padding: 14px 16px; margin-bottom: 16px;
+}
+#lablink .range-setup h4 { font-family: 'Space Grotesk', sans-serif; font-size: 13px; margin: 0 0 8px; }
+#lablink .range-setup .guidance { font-size: 12px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 10px; }
+#lablink .suggest-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+#lablink .suggest-row:last-of-type { border-bottom: none; }
+#lablink .suggest-label { color: var(--ink); }
+#lablink .suggest-source { color: var(--ink-soft); font-size: 11px; display: block; }
+#lablink .suggest-use { flex-shrink: 0; padding: 5px 10px; font-size: 11.5px; }
+#lablink .manual-range-row { display: flex; align-items: flex-end; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+#lablink .manual-range-row > div { flex: 1; min-width: 90px; }
+#lablink .manual-range-row button { flex-shrink: 0; }
+#lablink table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+#lablink th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); padding: 8px 6px; border-bottom: 1px solid var(--line); }
+#lablink td { padding: 9px 6px; border-bottom: 1px solid var(--line); }
+#lablink td.num { font-family: 'IBM Plex Mono', monospace; }
+
+/* ---- Empty state ---- */
+#lablink .empty { text-align: center; padding: 50px 20px; color: var(--ink-soft); }
+#lablink .empty h3 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); font-size: 18px; margin-bottom: 6px; }
+
+#lablink .hidden { display: none !important; }
+
+/* ---- Print / PDF export ---- */
+#ll-print-area.hidden { display: none; }
+#ll-print-area { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 22px 26px; margin-bottom: 22px; }
+#ll-print-area .print-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+#ll-print-area .print-toolbar-note { font-size: 12px; color: var(--ink-soft); }
+#ll-print-area .print-cover { margin-bottom: 26px; }
+#ll-print-area .print-cover h1 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 0 0 6px; color: #1B2430; }
+#ll-print-area .print-cover-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #4B5763; }
+#ll-print-area .print-section { margin-bottom: 30px; }
+#ll-print-area .print-section h2 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin: 0 0 4px; color: #1B2430; }
+#ll-print-area .print-range { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #4B5763; margin-bottom: 12px; }
+#ll-print-area canvas.print-chart { width: 100%; max-width: 700px; height: auto; display: block; margin-bottom: 14px; }
+#ll-print-area .print-table { width: 100%; max-width: 700px; border-collapse: collapse; font-size: 11.5px; font-family: 'Inter', sans-serif; color: #1B2430; }
+#ll-print-area .print-table th { text-align: left; font-size: 9.5px; text-transform: uppercase; letter-spacing: .04em; color: #4B5763; padding: 5px 6px; border-bottom: 1px solid #D3DBD8; }
+#ll-print-area .print-table td { padding: 5px 6px; border-bottom: 1px solid #E4E9E7; }
+
+@media print {
+  body > *:not(#ll-print-area) { display: none !important; }
+  #lablink > .wrap > *:not(#ll-print-area) { display: none !important; }
+  #ll-print-area { display: block !important; border: none; padding: 0; }
+  #ll-print-area .no-print { display: none !important; }
+  #ll-print-area .print-section { page-break-inside: avoid; break-inside: avoid; }
+}
+</style>
+
+<div id="lablink">
+  <div class="wrap">
+    <div class="slip">
+      <div class="slip-top">
+        <div class="brand">
+          <h1>LabLine</h1>
+          <span class="tag">Every draw, one line.</span>
+        </div>
+        <div class="slip-meta">
+          SPECIMEN LOG · PATIENT: SELF<br/>
+          <span id="ll-entry-count">0</span> results tracked
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="ll-add-btn">+ Add result</button>
+        <button class="btn-ghost" id="ll-export-btn">Export PDF</button>
+        <button class="btn-ghost" id="ll-sample-btn">Load sample history</button>
+        <button class="btn-ghost" id="ll-reset-btn">Clear all data</button>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="ll-export-panel">
+      <h2>Export to PDF</h2>
+      <div class="export-sub">Choose which tests to include — each gets its own trend chart and full result table in one PDF.</div>
+      <div class="export-picklinks">
+        <button class="link-btn" id="ll-export-all">Select all</button>
+        <span>·</span>
+        <button class="link-btn" id="ll-export-none">Select none</button>
+      </div>
+      <div id="ll-export-list"></div>
+      <div class="export-status hidden" id="ll-export-status"></div>
+      <div class="form-footer">
+        <button class="btn-primary" id="ll-export-go">Export selected (Print)</button>
+        <button class="btn-ghost" id="ll-export-copy">Copy data for Claude</button>
+        <button class="btn-ghost" id="ll-export-cancel">Cancel</button>
+      </div>
+      <div class="copy-note hidden" id="ll-copy-note">If your browser's print dialog won't open, use this instead: copies your selected tests as text. Paste it into the chat and Claude will generate the PDF directly.</div>
+      <textarea class="copy-dump hidden" id="ll-export-dump" readonly rows="6"></textarea>
+    </div>
+
+    <div class="panel hidden" id="ll-form-panel">
+      <h2>Add a lab result</h2>
+      <div class="form-grid">
+        <div>
+          <label for="ll-test">Test</label>
+          <select id="ll-test"></select>
+          <div id="ll-test-note" class="test-note hidden"></div>
+        </div>
+        <div>
+          <label for="ll-value">Value</label>
+          <input id="ll-value" type="number" step="any" placeholder="e.g. 182" />
+        </div>
+        <div>
+          <label for="ll-unit">Unit</label>
+          <input id="ll-unit" type="text" placeholder="mg/dL" />
+        </div>
+        <div>
+          <label for="ll-date">Date drawn</label>
+          <input id="ll-date" type="date" />
+        </div>
+        <div>
+          <label for="ll-provider">Lab / provider</label>
+          <input id="ll-provider" type="text" placeholder="e.g. Quest Diagnostics" />
+        </div>
+        <div>
+          <label for="ll-reflow">Reference low</label>
+          <input id="ll-reflow" type="number" step="any" />
+        </div>
+        <div>
+          <label for="ll-refhigh">Reference high</label>
+          <input id="ll-refhigh" type="number" step="any" />
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-primary" id="ll-save-btn">Save result</button>
+        <button class="btn-ghost" id="ll-cancel-btn">Cancel</button>
+      </div>
+    </div>
+
+    <div id="ll-dashboard">
+      <div id="ll-grid"></div>
+      <div class="empty hidden" id="ll-empty">
+        <h3>No results yet</h3>
+        <p>Add your first lab value, or load two years of sample history to see how trends look across providers.</p>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="ll-detail-panel">
+      <div class="detail-head">
+        <h2 id="ll-detail-title">—</h2>
+        <button class="back-link" id="ll-back-btn">&larr; Back to dashboard</button>
+      </div>
+      <div class="detail-range" id="ll-detail-range"></div>
+      <div class="detail-warning hidden" id="ll-detail-warning"></div>
+      <div class="range-setup hidden" id="ll-range-setup"></div>
+      <canvas id="ll-chart" height="90"></canvas>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Value</th><th>Provider</th><th></th></tr>
+        </thead>
+        <tbody id="ll-detail-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function () {
+  const STORE_KEY = 'lablink:entries';
+  const RANGE_KEY = 'lablink:customRanges';
+
+  // Suggested ranges for tests with no single standardized range. Each option is
+  // context-specific (population/phase) since a single default would misrepresent
+  // the clinical reality. null = no credible single default exists; show guidance instead.
+  const SUGGESTED_RANGES = {
+    "Estrone (E1)": {
+      unit: "pg/mL",
+      options: [
+        { label: "Postmenopausal", low: 7, high: 40, source: "Mayo Clinic Laboratories" },
+        { label: "Premenopausal, follicular phase (cycle-dependent)", low: 17, high: 200, source: "Commonly cited clinical reference range" },
+        { label: "Adult male", low: 12, high: 72, source: "Published clinical reference" }
+      ]
+    },
+    "Glutathione": {
+      unit: "µmol/L",
+      options: null,
+      guidance: "Published healthy-adult ranges vary enormously by method and sample type — anywhere from under 10 µmol/L (plasma assays) to 800–1200 µmol/L (whole-blood total glutathione assays). There's no single credible default here; enter the range printed on your own lab report instead."
+    }
+  };
+
+  const CATEGORY_ORDER = ["Metabolic / Lipids", "Blood Count", "Renal (Blood)", "Renal (Urine)", "Liver", "Hormonal", "Inflammatory / Immune", "Oxidative Stress", "Nutritional", "Custom"];
+
+  const KNOWN_TESTS = {
+    "Total Cholesterol":  { unit: "mg/dL",  low: 100, high: 199, category: "Metabolic / Lipids" },
+    "LDL Cholesterol":    { unit: "mg/dL",  low: 0,   high: 99,  category: "Metabolic / Lipids" },
+    "HDL Cholesterol":    { unit: "mg/dL",  low: 40,  high: 90,  category: "Metabolic / Lipids" },
+    "Triglycerides":      { unit: "mg/dL",  low: 0,   high: 149, category: "Metabolic / Lipids" },
+    "Glucose (Fasting)":  { unit: "mg/dL",  low: 70,  high: 99,  category: "Metabolic / Lipids" },
+    "HbA1c":              { unit: "%",      low: 4.0, high: 5.6, category: "Metabolic / Lipids" },
+    "Hemoglobin":         { unit: "g/dL",   low: 12.0,high: 16.5,category: "Blood Count" },
+    "Ferritin":           { unit: "ng/mL",  low: 20,  high: 250, category: "Blood Count" },
+    "Creatinine (Serum)": { unit: "mg/dL",  low: 0.6, high: 1.3, category: "Renal (Blood)" },
+    "Urine Protein, 24-hr":    { unit: "mg/24hr", low: 0,   high: 150, category: "Renal (Urine)", note: "Normal collections run under ~150 mg/24hr — confirm against your lab's cutoff." },
+    "Urine Albumin, 24-hr":    { unit: "mg/24hr", low: 0,   high: 30,  category: "Renal (Urine)", note: "Used to screen for early kidney involvement (microalbuminuria)." },
+    "Urine Creatinine, 24-hr": { unit: "g/24hr",  low: 0.8, high: 1.8, category: "Renal (Urine)", note: "Varies by body mass and sex — mainly used to confirm the 24-hr collection was complete." },
+    "ALT":                { unit: "U/L",    low: 7,   high: 56,  category: "Liver" },
+    "TSH":                { unit: "mIU/L",  low: 0.4, high: 4.0, category: "Hormonal" },
+    "Estrone (E1)":       { unit: "pg/mL",  low: "",  high: "",  category: "Hormonal", note: "Range varies widely by sex, age, cycle phase, and menopausal status — enter your lab's reported range each time." },
+    "Galectin-3":         { unit: "ng/mL",  low: "",  high: 17.8,category: "Inflammatory / Immune", note: "Cutoff is assay-dependent — confirm against your specific lab's reported threshold." },
+    "Glutathione":        { unit: "µmol/L", low: "",  high: "",  category: "Oxidative Stress", note: "No standardized population reference range — assay-dependent. Best used to track your own trend over time." },
+    "Vitamin D, 25-OH":   { unit: "ng/mL",  low: 30,  high: 100, category: "Nutritional" },
+    "Custom / other":     { unit: "",       low: "",  high: "",  category: "Custom" }
+  };
+
+  let entries = [];
+  let customRanges = {};
+  let activeTest = null;
+  let chartInstance = null;
+
+  const $ = (sel) => document.querySelector(sel);
+
+  // ---------- storage ----------
+  async function loadEntries() {
+    try {
+      const res = await window.storage.get(STORE_KEY, false);
+      entries = res && res.value ? JSON.parse(res.value) : [];
+    } catch (e) {
+      entries = [];
+    }
+  }
+  async function saveEntries() {
+    try {
+      await window.storage.set(STORE_KEY, JSON.stringify(entries), false);
+    } catch (e) {
+      console.error('Storage error', e);
+    }
+  }
+  async function loadCustomRanges() {
+    try {
+      const res = await window.storage.get(RANGE_KEY, false);
+      customRanges = res && res.value ? JSON.parse(res.value) : {};
+    } catch (e) {
+      customRanges = {};
+    }
+  }
+  async function saveCustomRanges() {
+    try {
+      await window.storage.set(RANGE_KEY, JSON.stringify(customRanges), false);
+    } catch (e) {
+      console.error('Storage error', e);
+    }
+  }
+
+  // ---------- unit normalization ----------
+  const MASS_SCALE = { pg: 1e-12, ng: 1e-9, 'µg': 1e-6, mcg: 1e-6, mg: 1e-3, g: 1, kg: 1e3 };
+  function parseUnit(unit) {
+    if (!unit) return null;
+    const m = unit.trim().match(/^(pg|ng|µg|mcg|mg|kg|g)(\/.*)?$/i);
+    if (!m) return null;
+    return { scaleUnit: m[1].toLowerCase() === 'mcg' ? 'mcg' : m[1], suffix: (m[2] || '').toLowerCase() };
+  }
+  // Returns converted value, or null if the two units aren't compatible for auto-conversion.
+  function convertValue(value, fromUnit, toUnit) {
+    if (fromUnit === toUnit) return value;
+    const f = parseUnit(fromUnit), t = parseUnit(toUnit);
+    if (!f || !t || f.suffix !== t.suffix) return null;
+    const grams = value * MASS_SCALE[f.scaleUnit];
+    return grams / MASS_SCALE[t.scaleUnit];
+  }
+  function mostCommonUnit(list) {
+    const counts = {};
+    list.forEach(e => { counts[e.unit] = (counts[e.unit] || 0) + 1; });
+    return Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  }
+  // Normalizes a test's history onto ONE unit for charting. If every entry already
+  // shares a unit, that unit is used as-is (even if it's not the "standard" medical
+  // unit) — we only convert when units actually differ within the history, and only
+  // exclude a point when it truly can't be reconciled with the rest.
+  function normalizeList(test, list) {
+    const testDef = KNOWN_TESTS[test];
+    const standardUnit = testDef ? testDef.unit : '';
+    const chartUnit = mostCommonUnit(list) || standardUnit || '';
+    const nonStandard = !!standardUnit && !!chartUnit && chartUnit !== standardUnit;
+
+    const normalized = list.map(e => {
+      if (!e.unit || e.unit === chartUnit) return { ...e, normValue: e.value, converted: false, incompatible: false };
+      const converted = convertValue(e.value, e.unit, chartUnit);
+      return converted === null
+        ? { ...e, normValue: null, converted: false, incompatible: true }
+        : { ...e, normValue: converted, converted: true, incompatible: false };
+    });
+
+    // Resolve reference range in chartUnit terms, from known test data or a saved custom range.
+    const convertBound = (v, fromUnit) => {
+      if (v === '' || v == null || !fromUnit) return '';
+      if (fromUnit === chartUnit) return v;
+      const c = convertValue(v, fromUnit, chartUnit);
+      return c === null ? '' : c;
+    };
+    let rangeLow = '', rangeHigh = '', rangeSource = null;
+    if (customRanges[test]) {
+      const cr = customRanges[test];
+      rangeLow = convertBound(cr.low, cr.unit);
+      rangeHigh = convertBound(cr.high, cr.unit);
+      rangeSource = cr.source || 'custom';
+    } else if (testDef && (testDef.low !== '' || testDef.high !== '')) {
+      rangeLow = convertBound(testDef.low, standardUnit);
+      rangeHigh = convertBound(testDef.high, standardUnit);
+      rangeSource = 'known';
+    }
+
+    return { chartUnit, standardUnit, nonStandard, normalized, rangeLow, rangeHigh, rangeSource };
+  }
+  // ---------- helpers ----------
+  function flagFor(value, low, high) {
+    const hasLow = low !== "" && low != null;
+    const hasHigh = high !== "" && high != null;
+    if (!hasLow && !hasHigh) return "ok";
+    if (hasLow && value < low) return "low";
+    if (hasHigh && value > high) return "high";
+    return "ok";
+  }
+  function flagLabel(f) { return f === "ok" ? "In range" : f === "high" ? "High" : "Low"; }
+  function groupByTest() {
+    const map = {};
+    entries.forEach(e => {
+      if (!map[e.test]) map[e.test] = [];
+      map[e.test].push(e);
+    });
+    Object.values(map).forEach(list => list.sort((a, b) => new Date(a.date) - new Date(b.date)));
+    return map;
+  }
+  function fmtDate(d) {
+    const dt = new Date(d + 'T00:00:00');
+    return dt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+  function sparkPath(values, w, h) {
+    if (values.length < 2) return { path: '', points: [] };
+    const min = Math.min(...values), max = Math.max(...values);
+    const range = (max - min) || 1;
+    const pts = values.map((v, i) => {
+      const x = (i / (values.length - 1)) * (w - 6) + 3;
+      const y = h - 4 - ((v - min) / range) * (h - 8);
+      return [x, y];
+    });
+    const path = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    return { path, points: pts };
+  }
+
+  // ---------- populate test dropdown (grouped by category) ----------
+  const testSelect = $('#ll-test');
+  CATEGORY_ORDER.forEach(cat => {
+    const names = Object.keys(KNOWN_TESTS).filter(n => KNOWN_TESTS[n].category === cat);
+    if (!names.length) return;
+    const group = document.createElement('optgroup');
+    group.label = cat;
+    names.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name; opt.textContent = name;
+      group.appendChild(opt);
+    });
+    testSelect.appendChild(group);
+  });
+  testSelect.addEventListener('change', () => {
+    const t = KNOWN_TESTS[testSelect.value];
+    const unitInput = $('#ll-unit');
+    if (t) {
+      unitInput.value = t.unit;
+      $('#ll-reflow').value = t.low;
+      $('#ll-refhigh').value = t.high;
+      const isCustom = testSelect.value === 'Custom / other';
+      unitInput.readOnly = !isCustom && !!t.unit;
+      unitInput.style.background = unitInput.readOnly ? '#F3F5F4' : '#fff';
+    }
+    $('#ll-test-note').textContent = (t && t.note) ? t.note : '';
+    $('#ll-test-note').classList.toggle('hidden', !(t && t.note));
+  });
+  testSelect.dispatchEvent(new Event('change'));
+
+  // ---------- render dashboard (grouped by category) ----------
+  function categoryOf(test) {
+    return (KNOWN_TESTS[test] && KNOWN_TESTS[test].category) || "Custom";
+  }
+  function buildCard(test, list) {
+    const { normalized, rangeLow, rangeHigh } = normalizeList(test, list);
+    const latest = normalized[normalized.length - 1];
+    const hasMismatch = normalized.some(e => e.incompatible);
+    const flag = latest.incompatible ? null : flagFor(latest.normValue, rangeLow, rangeHigh);
+    const noRange = (rangeLow === "" || rangeLow == null) && (rangeHigh === "" || rangeHigh == null);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.tabIndex = 0;
+    const badge = latest.incompatible ? `<div class="flag mismatch">Unit mismatch</div>`
+      : `<div class="flag ${noRange ? 'ok' : flag}">${noRange ? 'No set range' : flagLabel(flag)}</div>`;
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-test">${test} ${hasMismatch ? '<span class="mismatch-dot" title="Some entries use a different unit">•</span>' : ''}</div>
+        ${badge}
+      </div>
+      <div class="card-value">${latest.value}<small> ${latest.unit || ''}</small></div>
+      <div class="card-spark"><svg width="100%" height="34" viewBox="0 0 200 34" preserveAspectRatio="none"></svg></div>
+      <div class="card-meta"><span>${latest.provider || '—'}</span><span>${fmtDate(latest.date)}</span></div>
+    `;
+    const values = normalized.filter(e => !e.incompatible).map(e => e.normValue);
+    const { path } = sparkPath(values, 200, 34);
+    const svg = card.querySelector('svg');
+    if (path) {
+      const strokeColor = noRange || latest.incompatible ? '#4B5763' : (flag === 'ok' ? '#1E7A46' : '#C97A2B');
+      svg.innerHTML = `<path d="${path}" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    const openDetail = () => showDetail(test);
+    card.addEventListener('click', openDetail);
+    card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openDetail(); } });
+    return card;
+  }
+  function render() {
+    $('#ll-entry-count').textContent = entries.length;
+    const grouped = groupByTest();
+    const grid = $('#ll-grid');
+    const empty = $('#ll-empty');
+    grid.innerHTML = '';
+
+    const testNames = Object.keys(grouped);
+    empty.classList.toggle('hidden', testNames.length > 0);
+
+    // bucket test names by category, preserving CATEGORY_ORDER, unknown categories last
+    const byCategory = {};
+    testNames.forEach(t => {
+      const cat = categoryOf(t);
+      if (!byCategory[cat]) byCategory[cat] = [];
+      byCategory[cat].push(t);
+    });
+    const orderedCats = [...CATEGORY_ORDER, ...Object.keys(byCategory).filter(c => !CATEGORY_ORDER.includes(c))];
+
+    orderedCats.forEach(cat => {
+      const names = byCategory[cat];
+      if (!names || !names.length) return;
+      const block = document.createElement('div');
+      block.className = 'category-block';
+      const title = document.createElement('div');
+      title.className = 'category-title';
+      title.textContent = cat;
+      const rowGrid = document.createElement('div');
+      rowGrid.className = 'grid';
+      names.forEach(test => rowGrid.appendChild(buildCard(test, grouped[test])));
+      block.appendChild(title);
+      block.appendChild(rowGrid);
+      grid.appendChild(block);
+    });
+  }
+
+  // ---------- detail view ----------
+  function showDetail(test) {
+    activeTest = test;
+    $('#ll-dashboard').classList.add('hidden');
+    $('#ll-form-panel').classList.add('hidden');
+    $('#ll-detail-panel').classList.remove('hidden');
+    renderDetail();
+  }
+  const DARK_GREEN = '#1E7A46';
+  const ORANGE = '#C97A2B';
+  const BAND_GREEN = 'rgba(30,122,70,0.14)';
+
+  function renderDetail() {
+    const list = groupByTest()[activeTest] || [];
+    const { chartUnit, standardUnit, nonStandard, normalized, rangeLow, rangeHigh, rangeSource } = normalizeList(activeTest, list);
+
+    $('#ll-detail-title').textContent = activeTest;
+    $('#ll-detail-range').textContent = (rangeLow !== "" && rangeLow != null)
+      ? `Reference range: ${(+rangeLow).toFixed(2).replace(/\.?0+$/, '')}–${(+rangeHigh).toFixed(2).replace(/\.?0+$/, '')} ${chartUnit}${rangeSource && rangeSource !== 'known' ? ' (custom)' : ''}`
+      : 'No reference range set';
+
+    // ---- warnings: non-standard unit (informational) + true mismatches (excluded) ----
+    const mismatches = normalized.filter(e => e.incompatible);
+    const warnParts = [];
+    if (nonStandard) {
+      warnParts.push(`The unit you've been entering (${chartUnit}) differs from the standard medical unit for this test (${standardUnit}) — charting as entered since it's consistent across your history.`);
+    }
+    if (mismatches.length) {
+      warnParts.push(`${mismatches.length} ${mismatches.length === 1 ? 'entry uses a unit' : 'entries use units'} (${[...new Set(mismatches.map(e => e.unit))].join(', ')}) that couldn't be reconciled with ${chartUnit} — excluded from the chart below, shown as entered in the table.`);
+    }
+    $('#ll-detail-warning').classList.toggle('hidden', warnParts.length === 0);
+    $('#ll-detail-warning').innerHTML = warnParts.map(p => `⚠ ${p}`).join('<br/><br/>');
+
+    // ---- range setup panel (only when no range is resolved yet) ----
+    const setupEl = $('#ll-range-setup');
+    const noRangeYet = rangeLow === "" || rangeLow == null;
+    setupEl.classList.toggle('hidden', !noRangeYet);
+    if (noRangeYet) {
+      const suggestion = SUGGESTED_RANGES[activeTest];
+      let html = `<h4>Set a reference range for charting</h4>`;
+      if (suggestion && suggestion.guidance) {
+        html += `<div class="guidance">${suggestion.guidance}</div>`;
+      } else if (suggestion && suggestion.options) {
+        html += `<div class="guidance">No single standard range applies to every patient for this test. Pick the context that fits, or enter your own:</div>`;
+        suggestion.options.forEach((opt, i) => {
+          html += `<div class="suggest-row">
+            <div><span class="suggest-label">${opt.label}: ${opt.low}–${opt.high} ${suggestion.unit}</span><span class="suggest-source">${opt.source}</span></div>
+            <button class="btn-ghost suggest-use" data-idx="${i}">Use this</button>
+          </div>`;
+        });
+      } else {
+        html += `<div class="guidance">No suggested range available for this test — enter the range from your own lab report.</div>`;
+      }
+      html += `<div class="manual-range-row">
+        <div><label>Low (${chartUnit || 'unit'})</label><input type="number" step="any" id="ll-range-low" /></div>
+        <div><label>High (${chartUnit || 'unit'})</label><input type="number" step="any" id="ll-range-high" /></div>
+        <button class="btn-primary" id="ll-range-save">Save range</button>
+      </div>`;
+      setupEl.innerHTML = html;
+
+      if (suggestion && suggestion.options) {
+        setupEl.querySelectorAll('.suggest-use').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const opt = suggestion.options[+btn.getAttribute('data-idx')];
+            customRanges[activeTest] = { low: opt.low, high: opt.high, unit: suggestion.unit, source: opt.label + ' — ' + opt.source };
+            await saveCustomRanges();
+            renderDetail(); render();
+          });
+        });
+      }
+      $('#ll-range-save').addEventListener('click', async () => {
+        const low = parseFloat($('#ll-range-low').value), high = parseFloat($('#ll-range-high').value);
+        if (isNaN(low) || isNaN(high)) { alert('Enter both a low and high value.'); return; }
+        customRanges[activeTest] = { low, high, unit: chartUnit, source: 'You entered this range' };
+        await saveCustomRanges();
+        renderDetail(); render();
+      });
+    }
+
+    const rows = $('#ll-detail-rows');
+    rows.innerHTML = '';
+    [...normalized].reverse().forEach(e => {
+      const flag = e.incompatible ? null : flagFor(e.normValue, rangeLow, rangeHigh);
+      const flagHtml = e.incompatible
+        ? `<span class="flag mismatch" style="margin-left:6px">Unit mismatch</span>`
+        : (rangeLow === "" || rangeLow == null) ? ''
+        : `<span class="flag ${flag}" style="margin-left:6px">${flagLabel(flag)}</span>`;
+      const convertedHtml = e.converted ? ` <span style="color:var(--ink-soft);font-size:11px">(= ${e.normValue.toFixed(3).replace(/\.?0+$/, '')} ${chartUnit})</span>` : '';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${fmtDate(e.date)}</td>
+        <td class="num">${e.value} ${e.unit || ''}${convertedHtml}${flagHtml}</td>
+        <td>${e.provider || '—'}</td>
+        <td><button class="btn-danger" data-id="${e.id}">Remove</button></td>
+      `;
+      rows.appendChild(tr);
+    });
+    rows.querySelectorAll('button[data-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        entries = entries.filter(e => e.id !== btn.getAttribute('data-id'));
+        await saveEntries();
+        if (groupByTest()[activeTest]) { renderDetail(); } else { backToDashboard(); }
+        render();
+      });
+    });
+
+    const ctx = $('#ll-chart').getContext('2d');
+    const plottable = normalized.filter(e => !e.incompatible);
+    const labels = plottable.map(e => fmtDate(e.date));
+    const values = plottable.map(e => e.normValue);
+    const hasRange = rangeLow !== "" && rangeLow != null;
+    const refLowArr = plottable.map(() => (hasRange ? rangeLow : null));
+    const refHighArr = plottable.map(() => (hasRange ? rangeHigh : null));
+    const outOfRange = (v) => hasRange && (v < rangeLow || v > rangeHigh);
+    const pointColors = values.map(v => outOfRange(v) ? ORANGE : DARK_GREEN);
+
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Reference high', data: refHighArr, borderWidth: 0, pointRadius: 0,
+            backgroundColor: BAND_GREEN, fill: '+1', order: 3
+          },
+          {
+            label: 'Reference low', data: refLowArr, borderWidth: 0, pointRadius: 0,
+            backgroundColor: BAND_GREEN, fill: false, order: 3
+          },
+          {
+            label: activeTest, data: values, borderColor: DARK_GREEN, backgroundColor: DARK_GREEN,
+            borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: pointColors, pointBorderColor: '#fff',
+            pointBorderWidth: 2, tension: 0.25, order: 1,
+            segment: {
+              borderColor: (segCtx) => {
+                const y0 = segCtx.p0.parsed.y, y1 = segCtx.p1.parsed.y;
+                return (outOfRange(y0) || outOfRange(y1)) ? ORANGE : DARK_GREEN;
+              }
+            }
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+        scales: {
+          y: { grid: { color: '#E4E9E7' }, ticks: { font: { family: 'IBM Plex Mono', size: 11 } } },
+          x: { grid: { display: false }, ticks: { font: { family: 'IBM Plex Mono', size: 10 } } }
+        }
+      }
+    });
+  }
+  function backToDashboard() {
+    $('#ll-detail-panel').classList.add('hidden');
+    $('#ll-dashboard').classList.remove('hidden');
+    activeTest = null;
+  }
+  $('#ll-back-btn').addEventListener('click', backToDashboard);
+
+  // ---------- add form ----------
+  $('#ll-add-btn').addEventListener('click', () => {
+    $('#ll-export-panel').classList.add('hidden');
+    $('#ll-form-panel').classList.remove('hidden');
+    $('#ll-date').valueAsDate = new Date();
+  });
+  $('#ll-cancel-btn').addEventListener('click', () => $('#ll-form-panel').classList.add('hidden'));
+  $('#ll-save-btn').addEventListener('click', async () => {
+    const test = testSelect.value;
+    const value = parseFloat($('#ll-value').value);
+    if (isNaN(value) || !$('#ll-date').value) { alert('Please enter at least a value and date.'); return; }
+    const entry = {
+      id: 'e' + Date.now() + Math.random().toString(36).slice(2, 7),
+      test,
+      value,
+      unit: $('#ll-unit').value.trim(),
+      date: $('#ll-date').value,
+      provider: $('#ll-provider').value.trim(),
+      refLow: $('#ll-reflow').value === '' ? '' : parseFloat($('#ll-reflow').value),
+      refHigh: $('#ll-refhigh').value === '' ? '' : parseFloat($('#ll-refhigh').value)
+    };
+    entries.push(entry);
+    await saveEntries();
+    $('#ll-value').value = ''; $('#ll-provider').value = '';
+    $('#ll-form-panel').classList.add('hidden');
+    render();
+  });
+
+  // ---------- sample data ----------
+  function generateSample() {
+    const providers = ['Quest Diagnostics', 'LabCorp', 'University Health Clinic'];
+    const rows = [];
+    const push = (test, date, value, provider) => {
+      const t = KNOWN_TESTS[test];
+      rows.push({ id: 's' + Math.random().toString(36).slice(2, 9), test, value, unit: t.unit, date, provider, refLow: t.low, refHigh: t.high });
+    };
+    // Total cholesterol: creeps up, then improves after a diet change
+    [['2019-03-12', 178, 0], ['2020-08-04', 194, 1], ['2021-09-15', 212, 0], ['2022-10-02', 226, 1], ['2023-11-20', 205, 2], ['2024-11-18', 188, 2], ['2025-12-01', 179, 0]]
+      .forEach(([d, v, p]) => push('Total Cholesterol', d, v, providers[p]));
+    // LDL mirrors cholesterol trend
+    [['2019-03-12', 102, 0], ['2021-09-15', 138, 0], ['2023-11-20', 121, 2], ['2025-12-01', 98, 0]]
+      .forEach(([d, v, p]) => push('LDL Cholesterol', d, v, providers[p]));
+    // HbA1c: slow upward drift worth watching
+    [['2019-03-12', 5.2, 0], ['2020-08-04', 5.3, 1], ['2021-09-15', 5.4, 0], ['2022-10-02', 5.6, 1], ['2023-11-20', 5.7, 2], ['2024-11-18', 5.6, 2], ['2025-12-01', 5.5, 0]]
+      .forEach(([d, v, p]) => push('HbA1c', d, v, providers[p]));
+    // Vitamin D: seasonal swings, often flagged low in winter draws
+    [['2019-03-12', 24, 0], ['2019-09-10', 41, 0], ['2020-08-04', 29, 1], ['2021-09-15', 45, 0], ['2022-02-11', 19, 1], ['2023-11-20', 33, 2], ['2025-01-14', 22, 2]]
+      .forEach(([d, v, p]) => push('Vitamin D, 25-OH', d, v, providers[p]));
+    // TSH: stable, mostly normal
+    [['2019-03-12', 2.1, 0], ['2021-09-15', 2.4, 0], ['2023-11-20', 1.9, 2], ['2025-12-01', 2.2, 0]]
+      .forEach(([d, v, p]) => push('TSH', d, v, providers[p]));
+    // Ferritin: one low reading flagged during a physical
+    [['2020-08-04', 45, 1], ['2022-10-02', 18, 1], ['2024-11-18', 38, 2]]
+      .forEach(([d, v, p]) => push('Ferritin', d, v, providers[p]));
+    return rows;
+  }
+  $('#ll-sample-btn').addEventListener('click', async () => {
+    entries = generateSample();
+    await saveEntries();
+    render();
+  });
+  $('#ll-reset-btn').addEventListener('click', async () => {
+    if (!confirm('This clears all tracked results. Continue?')) return;
+    entries = [];
+    await saveEntries();
+    backToDashboard();
+    render();
+  });
+
+  // ---------- init ----------
+  Promise.all([loadEntries(), loadCustomRanges()]).then(render);
+
+  // ---------- export to PDF ----------
+  function openExportPanel() {
+    $('#ll-form-panel').classList.add('hidden');
+    $('#ll-export-dump').classList.add('hidden');
+    $('#ll-copy-note').classList.add('hidden');
+    $('#ll-export-status').classList.add('hidden');
+    const grouped = groupByTest();
+    const testNames = Object.keys(grouped);
+    const list = $('#ll-export-list');
+    if (!testNames.length) {
+      list.innerHTML = `<div class="export-sub">No results tracked yet — add or load some data first.</div>`;
+    } else {
+      const byCategory = {};
+      testNames.forEach(t => {
+        const cat = categoryOf(t);
+        if (!byCategory[cat]) byCategory[cat] = [];
+        byCategory[cat].push(t);
+      });
+      const orderedCats = [...CATEGORY_ORDER, ...Object.keys(byCategory).filter(c => !CATEGORY_ORDER.includes(c))];
+      let html = '';
+      orderedCats.forEach(cat => {
+        const names = byCategory[cat];
+        if (!names || !names.length) return;
+        html += `<div class="export-cat-title">${cat}</div>`;
+        names.forEach(t => {
+          html += `<label class="export-row"><input type="checkbox" class="export-check" value="${t}" checked/> ${t} <span style="color:var(--ink-soft)">(${grouped[t].length} ${grouped[t].length === 1 ? 'result' : 'results'})</span></label>`;
+        });
+      });
+      list.innerHTML = html;
+    }
+    $('#ll-export-status').classList.add('hidden');
+    $('#ll-export-panel').classList.remove('hidden');
+  }
+  $('#ll-export-btn').addEventListener('click', openExportPanel);
+  $('#ll-export-cancel').addEventListener('click', () => $('#ll-export-panel').classList.add('hidden'));
+  $('#ll-export-all').addEventListener('click', () => document.querySelectorAll('.export-check').forEach(c => c.checked = true));
+  $('#ll-export-none').addEventListener('click', () => document.querySelectorAll('.export-check').forEach(c => c.checked = false));
+
+  // Renders a test's trend chart into a given canvas (used by the print/export view).
+  function renderChartInto(canvas, test, list) {
+    const { normalized, rangeLow, rangeHigh } = normalizeList(test, list);
+    const hasRange = rangeLow !== "" && rangeLow != null;
+    const outOfRange = (v) => hasRange && (v < rangeLow || v > rangeHigh);
+    const labels = normalized.map(e => fmtDate(e.date));
+    const values = normalized.map(e => e.incompatible ? null : e.normValue);
+    const pointColors = values.map(v => (v == null) ? '#B0B8B5' : (outOfRange(v) ? ORANGE : DARK_GREEN));
+    return new Chart(canvas.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'high', data: normalized.map(() => hasRange ? rangeHigh : null), borderWidth: 0, pointRadius: 0, backgroundColor: BAND_GREEN, fill: '+1', order: 3 },
+          { label: 'low', data: normalized.map(() => hasRange ? rangeLow : null), borderWidth: 0, pointRadius: 0, backgroundColor: BAND_GREEN, fill: false, order: 3 },
+          {
+            label: test, data: values, borderColor: DARK_GREEN, backgroundColor: DARK_GREEN,
+            borderWidth: 3, pointRadius: 5, pointBackgroundColor: pointColors, pointBorderColor: '#fff',
+            pointBorderWidth: 2, tension: 0.25, spanGaps: true, order: 1,
+            segment: { borderColor: (c) => (outOfRange(c.p0.parsed.y) || outOfRange(c.p1.parsed.y)) ? ORANGE : DARK_GREEN }
+          }
+        ]
+      },
+      options: {
+        responsive: false, animation: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { grid: { color: '#E4E9E7' }, ticks: { font: { size: 13 } } },
+          x: { grid: { display: false }, ticks: { font: { size: 12 } } }
+        }
+      }
+    });
+  }
+
+  let printCharts = [];
+  function closePrintPreview() {
+    printCharts.forEach(c => c.destroy());
+    printCharts = [];
+    const area = document.getElementById('ll-print-area');
+    if (area) area.classList.add('hidden');
+    $('#ll-dashboard').classList.remove('hidden');
+  }
+
+  function buildPrintExport(testNames) {
+    let area = document.getElementById('ll-print-area');
+    if (area) { printCharts.forEach(c => c.destroy()); printCharts = []; area.remove(); }
+    area = document.createElement('div');
+    area.id = 'll-print-area';
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'print-toolbar no-print';
+    toolbar.innerHTML = `
+      <span class="print-toolbar-note">Preview ready. Click Print, then choose "Save as PDF" as the destination.</span>
+      <span>
+        <button class="btn-primary" id="ll-print-go">Print / Save as PDF</button>
+        <button class="btn-ghost" id="ll-print-close">Close</button>
+      </span>`;
+    area.appendChild(toolbar);
+
+    const grouped = groupByTest();
+    const cover = document.createElement('div');
+    cover.className = 'print-cover';
+    cover.innerHTML = `<h1>LabLine — Lab Result Export</h1><div class="print-cover-meta">Generated ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} · ${testNames.length} test${testNames.length > 1 ? 's' : ''} included</div>`;
+    area.appendChild(cover);
+
+    testNames.forEach(test => {
+      const list = grouped[test] || [];
+      const { chartUnit, normalized, rangeLow, rangeHigh } = normalizeList(test, list);
+      const section = document.createElement('div');
+      section.className = 'print-section';
+
+      const rangeText = (rangeLow !== "" && rangeLow != null)
+        ? `Reference range: ${rangeLow}–${rangeHigh} ${chartUnit}`
+        : 'No reference range set';
+      section.innerHTML = `<h2>${test}</h2><div class="print-range">${rangeText}</div>`;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 900; canvas.height = 340;
+      canvas.className = 'print-chart';
+      section.appendChild(canvas);
+
+      const table = document.createElement('table');
+      table.className = 'print-table';
+      let rowsHtml = `<thead><tr><th>Date</th><th>Value</th><th>Provider</th><th>Status</th></tr></thead><tbody>`;
+      [...normalized].reverse().forEach(e => {
+        const flag = e.incompatible ? 'Unit mismatch' : (rangeLow === "" || rangeLow == null) ? '—' : flagLabel(flagFor(e.normValue, rangeLow, rangeHigh));
+        rowsHtml += `<tr><td>${fmtDate(e.date)}</td><td>${e.value} ${e.unit || ''}</td><td>${e.provider || '—'}</td><td>${flag}</td></tr>`;
+      });
+      rowsHtml += '</tbody>';
+      table.innerHTML = rowsHtml;
+      section.appendChild(table);
+
+      area.appendChild(section);
+      printCharts.push(renderChartInto(canvas, test, list));
+    });
+
+    $('#lablink .wrap').appendChild(area);
+
+    $('#ll-print-close').addEventListener('click', closePrintPreview);
+    $('#ll-print-go').addEventListener('click', () => {
+      // Called directly from a fresh click — no async gap — so browsers treat
+      // this as a genuine user-initiated print request rather than blocking it.
+      try {
+        window.print();
+      } catch (err) {
+        alert('Your browser blocked the print dialog here. Try downloading this file from the artifact panel and opening it directly in a browser tab, then use Export again from there.');
+      }
+    });
+  }
+
+  $('#ll-export-copy').addEventListener('click', async () => {
+    const selected = [...document.querySelectorAll('.export-check:checked')].map(c => c.value);
+    if (!selected.length) { alert('Select at least one test to export.'); return; }
+    const grouped = groupByTest();
+    const payload = {
+      generatedAt: new Date().toISOString().slice(0, 10),
+      tests: selected.map(test => {
+        const testDef = KNOWN_TESTS[test];
+        const { normalized, rangeLow, rangeHigh, chartUnit } = normalizeList(test, grouped[test] || []);
+        return {
+          name: test,
+          category: categoryOf(test),
+          unit: chartUnit,
+          referenceLow: rangeLow === "" ? null : rangeLow,
+          referenceHigh: rangeHigh === "" ? null : rangeHigh,
+          entries: normalized.map(e => ({ date: e.date, value: e.value, unit: e.unit, provider: e.provider || null }))
+        };
+      })
+    };
+    const text = JSON.stringify(payload, null, 2);
+    const dump = $('#ll-export-dump');
+    dump.value = text;
+    dump.classList.remove('hidden');
+    $('#ll-copy-note').classList.remove('hidden');
+    dump.select();
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (err) { /* clipboard blocked — textarea fallback below still works */ }
+    const status = $('#ll-export-status');
+    status.classList.remove('hidden');
+    status.textContent = copied
+      ? 'Copied to clipboard — paste it into the chat with Claude.'
+      : 'Clipboard access was blocked here — the text is selected below, copy it manually (Ctrl/Cmd+C) and paste it into the chat.';
+  });
+
+  $('#ll-export-go').addEventListener('click', () => {
+    const selected = [...document.querySelectorAll('.export-check:checked')].map(c => c.value);
+    if (!selected.length) { alert('Select at least one test to export.'); return; }
+    $('#ll-export-panel').classList.add('hidden');
+    $('#ll-dashboard').classList.add('hidden');
+    buildPrintExport(selected);
+  });
+})();
+</script>
