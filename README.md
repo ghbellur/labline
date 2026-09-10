@@ -4,7 +4,7 @@
 
 LabLine is a longitudinal lab-result tracking app built to solve a real problem: patients who've had lab work drawn across multiple providers have no single place to see how a value is trending over time. Each portal shows a single point-in-time result — LabLine turns scattered, single-provider data points into one continuous line per test, normalized across labs, units, and reference ranges.
 
-This started as a personal tool and became a product case study exploring patient data interoperability, the 21st Century Cures Act's information-blocking rule, and what it actually takes to turn "patient access to data" into something a patient can use. The full write-up is in [`lablink-case-study.md`](./lablink-case-study.md).
+This started as a personal tool and became a product case study exploring patient data interoperability, the 21st Century Cures Act's information-blocking rule, and what it actually takes to turn "patient access to data" into something a patient can use. 
 
 ![LabLine dashboard](./screenshots/dashboard.png)
 
